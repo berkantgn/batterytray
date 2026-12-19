@@ -61,8 +61,10 @@ fn clean_name(name: &str) -> String {
     n
 }
 
-pub fn read() -> Vec<Battery> {
-    let mut out: Vec<Battery> = Vec::new();
+/// Every Bluetooth device Windows lists as present: (name, battery level if
+/// Windows has one).
+fn scan() -> Vec<(String, Option<u8>)> {
+    let mut out: Vec<(String, Option<u8>)> = Vec::new();
     unsafe {
         let set = SetupDiGetClassDevsW(
             null(),
@@ -103,13 +105,9 @@ pub fn read() -> Vec<Battery> {
             }
 
             let mut val = [0u8; 4];
-            let Some(n) = get_property(set, &info, &DEVPKEY_BLUETOOTH_BATTERY, &mut val) else {
-                continue;
-            };
-            if n < 1 {
-                continue;
-            }
-            let level = val[0].min(100);
+            let level = get_property(set, &info, &DEVPKEY_BLUETOOTH_BATTERY, &mut val)
+                .filter(|&n| n >= 1)
+                .map(|_| val[0].min(100));
 
             let mut name_buf = [0u8; 512];
             let Some(_) = get_property(set, &info, &DEVPKEY_DEVICE_FRIENDLYNAME, &mut name_buf)
@@ -124,21 +122,39 @@ pub fn read() -> Vec<Battery> {
             if name.is_empty() {
                 continue;
             }
-
-            let id = format!("bt:{name}");
-            if out.iter().any(|b| b.id == id) {
-                continue;
-            }
-            out.push(Battery {
-                id,
-                name,
-                level,
-                charging: false,
-                approx: false,
-                source: "Bluetooth",
-            });
+            out.push((name, level));
         }
         SetupDiDestroyDeviceInfoList(set);
+    }
+    out
+}
+
+/// Names of all present Bluetooth devices, with or without a battery level.
+pub fn paired_names() -> Vec<String> {
+    let mut names: Vec<String> = scan().into_iter().map(|(n, _)| n).collect();
+    names.sort();
+    names.dedup();
+    names
+}
+
+pub fn read() -> Vec<Battery> {
+    let mut out: Vec<Battery> = Vec::new();
+    for (name, level) in scan() {
+        let Some(level) = level else {
+            continue;
+        };
+        let id = format!("bt:{name}");
+        if out.iter().any(|b| b.id == id) {
+            continue;
+        }
+        out.push(Battery {
+            id,
+            name,
+            level,
+            charging: false,
+            approx: false,
+            source: "Bluetooth",
+        });
     }
     out
 }
