@@ -26,12 +26,17 @@ BatteryTray is a small (~0.5 MB) tray app that shows the lowest battery level am
 
 | Vendor | Devices | Status |
 |---|---|---|
-| **Bluetooth** | Anything whose percentage shows in Windows' Bluetooth settings | Tested |
+| **Bluetooth** | Anything whose percentage shows in Windows' Bluetooth settings (JBL, Anker Soundcore and most other headphones) | Tested |
 | **Logitech** | Mice and keyboards on Unifying, Bolt and Lightspeed receivers (HID++ 2.0) | Tested |
 | **Corsair** | Slipstream devices (Bragi protocol) and older wireless devices (NXP protocol) | Tested (Bragi) |
 | **Razer** | ~90 wireless mice and keyboards (DeathAdder, Viper, Basilisk, Naga, BlackWidow, DeathStalker…) | Experimental |
 | **HyperX** | Cloud II Wireless, Cloud III S Wireless, Cloud Alpha (2) Wireless, Cloud Flight | Experimental |
 | **SteelSeries** | Arctis 1/7/7+/9/Pro Wireless, Arctis Nova 3P/5/7/7P/Pro, GameBuds | Experimental |
+| **AirPods / Beats** | AirPods, AirPods Pro, AirPods Max, Powerbeats, Beats Flex/Solo/Studio, read from their Bluetooth LE broadcasts while paired with Windows | Experimental |
+| **PlayStation** | DualShock 4, DualSense, DualSense Edge over USB; over Bluetooth while Steam or a game is using the controller | Experimental |
+| **Xbox** | Xbox controllers via XInput (four coarse levels) | Experimental |
+| **Glorious** | Model O / O 2 / O3 / D / D- / D 2 PRO / I / I 2 Wireless | Experimental |
+| **Other USB devices** | Anything that reports its battery the standard HID way | Experimental |
 
 *Experimental* means the code follows a protocol another project has verified, but nobody has tested it with BatteryTray yet. If you own one of these, please open an issue saying whether it works.
 
@@ -78,6 +83,9 @@ BatteryTray re-implements protocol knowledge documented by these projects. Thank
 - [OpenRazer](https://github.com/openrazer/openrazer): Razer protocol and device list
 - [HeadsetControl](https://github.com/Sapd/HeadsetControl): HyperX and SteelSeries headset protocols
 - [Solaar](https://github.com/pwr-Solaar/Solaar): Logitech HID++
+- [Linux kernel hid-playstation](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c): DualShock 4 and DualSense report layout
+- [glorious-ctl](https://github.com/louis4craft/glorious-ctl) and [glorious-indicator](https://github.com/ikajdan/glorious-indicator): Glorious battery protocol
+- [furiousMAC continuity](https://github.com/furiousMAC/continuity) and [OpenPods](https://github.com/adolfintel/OpenPods): AirPods / Beats advertisement format
 
 ### License
 
@@ -100,12 +108,17 @@ BatteryTray, kablosuz cihazlarının en düşük pil seviyesini sistem tepsisind
 
 | Üretici | Cihazlar | Durum |
 |---|---|---|
-| **Bluetooth** | Windows'un Bluetooth ayarlarında yüzdesi görünen her cihaz | Test edildi |
+| **Bluetooth** | Windows'un Bluetooth ayarlarında yüzdesi görünen her cihaz (JBL, Anker Soundcore ve çoğu kulaklık) | Test edildi |
 | **Logitech** | Unifying, Bolt ve Lightspeed alıcılı mouse ve klavyeler (HID++ 2.0) | Test edildi |
 | **Corsair** | Slipstream cihazları (Bragi) ve eski kablosuz cihazlar (NXP) | Test edildi (Bragi) |
 | **Razer** | ~90 kablosuz mouse ve klavye (DeathAdder, Viper, Basilisk, Naga, BlackWidow, DeathStalker…) | Deneysel |
 | **HyperX** | Cloud II Wireless, Cloud III S Wireless, Cloud Alpha (2) Wireless, Cloud Flight | Deneysel |
 | **SteelSeries** | Arctis 1/7/7+/9/Pro Wireless, Arctis Nova 3P/5/7/7P/Pro, GameBuds | Deneysel |
+| **AirPods / Beats** | AirPods, AirPods Pro, AirPods Max, Powerbeats, Beats Flex/Solo/Studio; Windows ile eşleşmişken Bluetooth LE yayınlarından okunur | Deneysel |
+| **PlayStation** | DualShock 4, DualSense, DualSense Edge USB ile; Bluetooth'ta Steam ya da bir oyun kolu kullanırken | Deneysel |
+| **Xbox** | XInput üzerinden Xbox kolları (dört kaba seviye) | Deneysel |
+| **Glorious** | Model O / O 2 / O3 / D / D- / D 2 PRO / I / I 2 Wireless | Deneysel |
+| **Diğer USB cihazları** | Pilini standart HID yöntemiyle bildiren her cihaz | Deneysel |
 
 *Deneysel*: Kod, başka bir projenin doğruladığı protokolü kullanıyor ama henüz kimse BatteryTray ile denemedi. Bu cihazlardan birine sahipsen, çalışıp çalışmadığını bir issue açarak bildirirsen çok yardımcı olur.
 
